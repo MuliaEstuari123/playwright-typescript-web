@@ -6,6 +6,8 @@ interface CoverInfo {
   status: string;
   startTime: Date;
   environment: string; // 'UAT' | 'Production' dll
+  menu?: string;       // opsional, contoh: 'List Order NMC'
+  scenario?: string;   // opsional, contoh: 'Tambah Order NMC'
 }
 
 export async function combineScreenshotsToPdf(
@@ -40,17 +42,25 @@ export async function combineScreenshotsToPdf(
   })
   y -= 30
 
-  // Environment
-  const envText = `Environment : ${cover.environment}`
-  const envSize = 12
-  coverPage.drawText(envText, {
-    x: centerX(envText, envSize, font),
-    y,
-    size: envSize,
-    font,
-    color: rgb(0.4, 0.4, 0.4),
-  })
-  y -= 30
+  // Info tambahan (Environment, Menu, Skenario) - baris kosong otomatis dilewati
+  const infoLines = [
+    `Environment : ${cover.environment}`,
+    cover.menu ? `Menu : ${cover.menu}` : '',
+    cover.scenario ? `Skenario : ${cover.scenario}` : '',
+  ].filter(Boolean)
+
+  const infoSize = 12
+  for (const line of infoLines) {
+    coverPage.drawText(line, {
+      x: centerX(line, infoSize, font),
+      y,
+      size: infoSize,
+      font,
+      color: rgb(0.4, 0.4, 0.4),
+    })
+    y -= 20
+  }
+  y -= 10
 
   // Garis pembatas tipis
   const lineWidth = 200

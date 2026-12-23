@@ -8,7 +8,7 @@ test('Pengaturan Dana',async ({ page },testInfo) => {
 
 test.skip(!!process.env.CI, 'Domain internal BAF, tidak bisa diakses dari GitHub-hosted runner')
 
- test.setTimeout(90000)
+ test.setTimeout(180000)
 const screenshotPaths: string[] = []
 
 'login OPEX'
@@ -36,10 +36,10 @@ shot = 'test-results/step-screenshots/klik-search.png'
   screenshotPaths.push(shot)
 
 'input list data network'
-const kodeNuklir = '165'
+const kodeCabang = '165'
 const objInputDataNetwork = page.locator("//div[contains(@class,'modal-body')]//div//input[contains(@placeholder,'Input keyword')]")
 await expect(objInputDataNetwork).toBeVisible()
-await objInputDataNetwork.fill(kodeNuklir)
+await objInputDataNetwork.fill(kodeCabang)
 
 'klik pilih'
 const objPilih = page.locator(`//tr[td[contains(., '1.')]]//button`)

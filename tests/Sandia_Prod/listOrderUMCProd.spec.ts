@@ -3,16 +3,46 @@ import { combineScreenshotsToPdf } from '../Helper/ScreenshotsToPdf';
 import { loginSandiaPreProd,pilihMenuSandia } from './loginSandiaProd';
 import { uploadFile } from '../Helper/UploadFile';
 import { NoHP,Email,NIK } from './GlobalDataSandiaPreProd';
-import { error } from "console";
 
-const testStart = new Date()
 
-test('List Order UMC', async ({ page },testInfo) => {
 
 test.skip(!!process.env.CI, 'Domain internal BAF, tidak bisa diakses dari GitHub-hosted runner')
 
-test.setTimeout(90000)
-const screenshotPaths: string[] = []
+let screenshotPaths: string[] = []
+let testStart: Date
+
+test.beforeEach(async () => {
+  screenshotPaths = []
+  testStart = new Date()
+})
+
+test.afterEach(async ({ page }, testInfo) => {
+  // kalau test gagal, ambil screenshot kondisi terakhir supaya masuk ke PDF
+  if (testInfo.status !== testInfo.expectedStatus) {
+    try {
+      const failShot = 'test-results/step-screenshots/GAGAL-akhir.png'
+      await page.screenshot({ path: failShot })
+      screenshotPaths.push(failShot)
+    } catch { /* halaman sudah tertutup, lewati */ }
+  }
+  if (screenshotPaths.length === 0) return
+
+  await combineScreenshotsToPdf(
+    screenshotPaths,
+    `test-results/report/${testInfo.title.replace(/\s+/g, '-')}.pdf`,
+    {
+      testName: testInfo.title,
+      status: testInfo.status ?? 'unknown',
+      startTime: testStart,
+      environment: 'PreProd',
+      menu: 'List Order UMC',
+      scenario: 'Tambah Order UMC',
+    }
+  )
+})
+
+
+test('List Order UMC', async ({ page },testInfo) => {
 
 'login menu UMC'
 await loginSandiaPreProd(page)
@@ -84,7 +114,7 @@ screenshotPaths.push(shot)
 'NIK'
 const objNIK = page.locator('[name="IdNo"]')
 await expect(objNIK).toBeVisible()
-await objNIK.fill(NIK)
+await objNIK.fill(NIK())
 shot = 'test-results/step-screenshots/nik.png'
 await page.screenshot({ path: shot })
 screenshotPaths.push(shot)
@@ -248,7 +278,7 @@ const Faktur = 'YA'
 const objFaktur = await page.locator('#react-select-14-input')
 await expect(objFaktur).toBeVisible()
 await objFaktur.pressSequentially(Faktur, { delay:50 })
-await page.waitForTimeout(500)
+await page.waitForTimeout(10000)
 await objFaktur.press('ArrowDown')
 await objFaktur.press('Enter')
 
@@ -271,7 +301,7 @@ await page.screenshot({ path:shot })
 screenshotPaths.push(shot)
 
 'Tenor'
-const Tenor = '11'
+const Tenor = '6'
 const objTenor = page.locator('[name="Tenor"]')
 await expect(objTenor).toBeVisible()
 await objTenor.pressSequentially(Tenor, { delay:50 })
@@ -301,33 +331,9 @@ if (await objTextDataHarga.waitFor({ timeout:5000 }).then(()=> true).catch(()=> 
     await page.screenshot({ path: shot })    
     screenshotPaths.push(shot)
 
-    throw new error('gagal get harga')
-
+    throw new Error('gagal get harga')
 
 }
-
-
-
-
-
-
-  await combineScreenshotsToPdf(
-      screenshotPaths,
-      'test-results/report/List-Order-UMC.pdf',
-      {
-        testName: testInfo.title,
-        status: testInfo.status ?? 'unknown',
-        startTime: testStart,
-        environment: 'PreProd',
-      }
-    )
-
-
-
-
-
-
-
 
 
 });

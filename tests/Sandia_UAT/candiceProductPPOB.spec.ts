@@ -386,10 +386,10 @@ test.describe('CANDICE - Master Product PPOB', () => {
 
     await objTextCandice.scrollIntoViewIfNeeded()
     await page.waitForTimeout(1000)
-    await capture(page, testInfo, 'Hasil-Filter')    
+    await capture(page, testInfo, 'Hasil-Filter') 
+
   })
-
-
+  
 })
 
 
