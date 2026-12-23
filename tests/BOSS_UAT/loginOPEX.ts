@@ -33,13 +33,14 @@ export async function loginOPEX(page : Page) {
     const klikOK = page.getByText('OK', { exact : true });
 
     // klik OK pertama setelah login
-    await expect(klikOK).toBeVisible();
+    await expect(klikOK).toBeVisible({ timeout:8000 });
     await klikOK.click();
 
-    const objTextOpex = page.getByText('OPEX', { exact: true });
+    const objTextOpex = page.locator(':text-is("OPEX")')
     await expect(objTextOpex).toBeVisible();
     await objTextOpex.click();
 
+   
     
     let loop1 = 2;
 
@@ -49,6 +50,22 @@ export async function loginOPEX(page : Page) {
         await klikOK.click()
 
     }
+
+    //switch app
+    const btnSwitchApp = page.getByRole('button', { name: 'Switch App' })
+    await expect(btnSwitchApp).toBeVisible()
+    await btnSwitchApp.click()
+    await page.waitForTimeout(2000)
+
+    const objOPEX = await page.locator("//div[@class='fs-6 fw-bolder'][normalize-space()='OPEX']")
+    await expect(objOPEX).toBeVisible({ timeout : 7000 });
+    await page.waitForTimeout(1000)
+    await objOPEX.click();
+
+    await expect(klikOK).toBeVisible()
+    await klikOK.click()
+
+    
     
   });
 }

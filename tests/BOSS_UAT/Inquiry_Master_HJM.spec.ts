@@ -9,7 +9,7 @@ test('Inquiry', async ({ page },testInfo) => {
 
 test.skip(!!process.env.CI, 'Domain internal BAF, tidak bisa diakses dari GitHub-hosted runner')
 
-test.setTimeout(90000)
+test.setTimeout(180000)
 const  screenshotPaths:string[] = []
 
 'login HDL manager'

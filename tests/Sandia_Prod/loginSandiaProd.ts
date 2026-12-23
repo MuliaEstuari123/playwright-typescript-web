@@ -82,6 +82,25 @@ export async function pilihMenuSandia(page: Page, menu: string) {
 
     }
 
+    case 'MP SA' : {
+
+      const objBtnGo4 = page.locator("//a[@value='5']//button[@type='button'][normalize-space()='Go']");
+      const objTextSA = page.locator("//i[normalize-space()='Akses User SA Multiproduk']");
+      const objbtnOK4 = page.getByText('OK')
+
+      await objBtnGo4.scrollIntoViewIfNeeded();
+      await expect(objTextSA).toBeVisible();
+      await objBtnGo4.click();
+      await expect(objbtnOK4).toBeVisible();
+      await objbtnOK4.click();
+      break;
+
+
+
+    }
+
+
+
     default: {
       throw new Error(`Menu '${menu}' belum ada case-nya di pilihMenuSandia`)
     }

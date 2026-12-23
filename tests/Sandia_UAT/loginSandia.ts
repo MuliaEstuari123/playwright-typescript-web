@@ -80,11 +80,9 @@ export async function pilihMenuSandia(page: Page, menu: string) {
       await expect(objbtnOK3).toBeVisible();
       await objbtnOK3.click();
       break;
-
     }
 
     case 'CANDICE' : {
-
       const objBtnGo4 = page.locator("//a[@value='36']//button[@type='button'][normalize-space()='Go']")
       const objTextCandice = page.locator("//i[normalize-space()='Akses DBM Admin Aplikasi CANDICE']")
       const objbtnOK4 = page.getByText('OK')
@@ -95,9 +93,19 @@ export async function pilihMenuSandia(page: Page, menu: string) {
       await expect(objbtnOK4).toBeVisible();
       await objbtnOK4.click();
       break;
+    }
 
+    case 'MMP SA': {
+      const objBtnGo5 = page.locator("//a[@value='5']//button[@type='button'][normalize-space()='Go']")
+      const objTextSAMultiproduk = page.locator("//i[normalize-space()='Akses User SA Multiproduk']")
+      const objbtnOK5 = page.getByText('OK')
 
-
+      await objBtnGo5.scrollIntoViewIfNeeded();
+      await expect(objTextSAMultiproduk).toBeVisible();
+      await objBtnGo5.click();
+      await expect(objbtnOK5).toBeVisible();
+      await objbtnOK5.click();
+      break;
     }
 
     default: {

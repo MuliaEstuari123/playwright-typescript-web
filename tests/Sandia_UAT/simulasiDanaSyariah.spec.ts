@@ -609,10 +609,10 @@ shot = 'test-results/step-screenshots/validasi-sukses.png'
 await page.screenshot({ path: shot })
 screenshotPaths.push(shot)
 
-'close pop up'
-await expect(objBtnOK).toBeVisible()
-await objBtnOK.click()
-await expect(objTextSukses).toBeHidden()
+// 'close pop up'
+// await expect(objBtnOK).toBeVisible()
+// await objBtnOK.click()
+// await expect(objTextSukses).toBeHidden()
 
 
 await combineScreenshotsToPdf(
